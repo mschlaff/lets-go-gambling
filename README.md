@@ -1,6 +1,6 @@
-# Let's go gambling
+# Let's go gambling!!!
 
-A crapless craps bubble machine: touchscreen game software for a home-built cabinet. Play credits only.
+A series of homemade gaming machines I plan to host locally for game nights with friends/family.
 
 ## Play
 

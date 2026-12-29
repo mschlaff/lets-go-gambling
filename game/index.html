@@ -322,7 +322,9 @@ $('rack').innerHTML = CHIPS.map(([v, k]) => `<button data-v="${v}" style="--k:${
 $('rack').onclick = e => { const b = e.target.closest('button'); if (!b) return; chip = +b.dataset.v; for (const x of $('rack').children) x.setAttribute('aria-pressed', x === b); tone(1500, .04); };
 
 /* ---------- Dice ---------- */
-const dome = createDome($('cv'), knock);
+// Without WebGL the game still plays: a pause for the roll, then the result tiles.
+let dome;
+try { dome = createDome($('cv'), knock); } catch (e) { console.warn('No 3D dome:', e); dome = { throwDice: () => wait(1500), setMood() {}, zoomOut() {} }; }
 const die = () => { const b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0] >= 252); return b[0] % 6 + 1; };
 // The cabinet hook: with real dice, fire the shaker here and return what the reader saw, [1-6, 1-6].
 const readDice = async () => [die(), die()];

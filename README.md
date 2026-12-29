@@ -4,7 +4,9 @@ A series of homemade gaming machines I plan to host locally for game nights with
 
 ## Play
 
-Open `game/index.html` in Chrome. It works offline, with no build step. For the cabinet, run Chrome with `--kiosk`.
+Play online: https://mschlaff.github.io/lets-go-gambling/
+
+Or open `game/index.html` in Chrome. It works offline, with no build step. For the cabinet, run Chrome with `--kiosk`.
 An arcade button wired as a keyboard Space key works as ROLL.
 
 ## Files
@@ -24,4 +26,6 @@ Replace `readDice()` in `game/index.html` with code that fires the shaker and re
     npm install --no-save three@0.188.0 cannon-es@0.20.0 esbuild@0.28.2
     npx esbuild lib-entry.js --bundle --minify --format=iife --global-name=LIB --outfile=game/lib.js
 
-Licenses for the bundled libraries and fonts are in `licenses/`.
+## License
+
+MIT, see `LICENSE`. Licenses for the bundled libraries and fonts are in `licenses/`.
